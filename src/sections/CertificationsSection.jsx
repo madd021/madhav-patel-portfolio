@@ -14,7 +14,8 @@ import {
   Layers,
   Terminal,
   BookOpen,
-  FileCheck2
+  FileCheck2,
+  Download
 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
 import CertificateModal from '../components/CertificateModal';
@@ -383,9 +384,21 @@ export default function CertificationsSection() {
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-slate-500">
+                  <div className="mt-5 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-slate-500">
                     <span>Documented in Official CV</span>
-                    <span className="text-slate-400">Physical / Employer Record</span>
+                    {cred.certificateUrl ? (
+                      <a
+                        href={cred.certificateUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-dark-950 font-mono text-xs font-bold shadow-glow-cyan transition cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download</span>
+                      </a>
+                    ) : (
+                      <span className="text-slate-400"></span>
+                    )}
                   </div>
                 </motion.div>
               ))}

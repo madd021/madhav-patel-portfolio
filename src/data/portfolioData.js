@@ -370,7 +370,8 @@ export const industryCredentials = [
     categories: ["Other Technical Skills", "Python & Programming"],
     status: "CV Verified",
     type: "Industry Internship Record",
-    certificateFile: ""
+    certificateFile: "",
+    certificateUrl: ""
   },
   {
     id: "cred-panchal",
@@ -382,7 +383,8 @@ export const industryCredentials = [
     categories: ["Other Technical Skills"],
     status: "CV Verified",
     type: "Professional Employment Record",
-    certificateFile: ""
+    certificateFile: "",
+    certificateUrl: "https://drive.google.com/file/d/1hHXf3L5HWTAmt3PfB7rFv-4Y2jT4zdxx/view?usp=sharing"
   }
 ];
 
