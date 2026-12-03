@@ -376,7 +376,7 @@ export const industryCredentials = [
     id: "cred-panchal",
     title: "Experience Certificate",
     issuer: "Panchal Technical Engineering Service Private Limited",
-    duration: "2024 - Present",
+    duration: "July 2024 - July 2026",
     field: "IT, Store & Accounts Operations",
     category: "Other Technical Skills",
     categories: ["Other Technical Skills"],
