@@ -510,3 +510,10 @@ export const languages = [
   { name: "Gujarati", proficiency: "Native / Full Professional" },
   { name: "Hindi", proficiency: "Professional Working Proficiency" }
 ];
+
+export const emailJsConfig = {
+  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "",
+  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "",
+  autoReplyTemplateId: import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID || "",
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || ""
+};
