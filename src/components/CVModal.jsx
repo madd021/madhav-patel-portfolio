@@ -23,6 +23,7 @@ import {
   featuredProject, 
   skillCategories, 
   certifications, 
+  industryCredentials,
   strengths,
   languages 
 } from '../data/portfolioData';
@@ -74,8 +75,8 @@ WORK EXPERIENCE:
 ${experiences.map(exp => `• ${exp.company} - ${exp.department} (${exp.period})
   ${exp.responsibilities.map(r => `  - ${r.title}: ${r.desc}`).join('\n')}`).join('\n\n')}
 
-CERTIFICATIONS:
-${certifications.map(c => `• ${c.title} - ${c.issuer} (${c.duration})`).join('\n')}
+CERTIFICATIONS & CREDENTIALS:
+${[...certifications, ...industryCredentials].map(c => `• ${c.title} - ${c.issuer} (${c.completionDate || c.duration})`).join('\n')}
 
 LANGUAGES:
 ${languages.map(l => `• ${l.name} (${l.proficiency})`).join('\n')}
@@ -283,8 +284,8 @@ ${strengths.map(s => `• ${s.name}`).join('\n')}
                   <Award className="w-3.5 h-3.5" /> Certifications
                 </h5>
                 <ul className="text-xs text-slate-300 space-y-1.5">
-                  {certifications.map((c, idx) => (
-                    <li key={idx}>• {c.title} ({c.issuer})</li>
+                  {[...certifications, ...industryCredentials].map((c, idx) => (
+                    <li key={c.id || idx}>• {c.title} ({c.issuer})</li>
                   ))}
                 </ul>
               </div>

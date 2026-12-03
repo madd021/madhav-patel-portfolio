@@ -294,20 +294,117 @@ export const education = [
 
 export const certifications = [
   {
+    id: "cert-power-bi",
+    title: "Data Analysis and Visualization with Power BI",
+    issuer: "Microsoft",
+    platform: "Coursera",
+    category: "Data Analytics",
+    categories: ["Data Analytics"],
+    completionDate: "Dec 2, 2026",
+    skills: ["Power BI", "Data Analysis", "Data Visualization"],
+    credentialId: "9GWMPSEF6LD0",
+    certificateFile: `${cleanBase}certificates/data-analysis-visualization-power-bi.pdf`,
+    thumbnailFile: `${cleanBase}certificates/thumbs/data-analysis-visualization-power-bi.jpg`,
+    verificationUrl: "https://coursera.org/verify/9GWMPSEF6LD0",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-python-data",
+    title: "Understanding and Visualizing Data with Python",
+    issuer: "University of Michigan",
+    platform: "Coursera",
+    category: "Data Science",
+    categories: ["Data Science", "Python & Programming"],
+    completionDate: "Nov 22, 2026",
+    skills: ["Python", "Data Analysis", "Data Visualization"],
+    credentialId: "N8F84T2QDQ8Q",
+    certificateFile: `${cleanBase}certificates/understanding-visualizing-data-python.pdf`,
+    thumbnailFile: `${cleanBase}certificates/thumbs/understanding-visualizing-data-python.jpg`,
+    verificationUrl: "https://coursera.org/verify/N8F84T2QDQ8Q",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-azure-cloud",
+    title: "Introduction to Microsoft Azure Cloud Services",
+    issuer: "Microsoft",
+    platform: "Coursera",
+    category: "Cloud & Databricks",
+    categories: ["Cloud & Databricks"],
+    completionDate: "Nov 20, 2026",
+    skills: ["Microsoft Azure", "Cloud Services", "Cloud Computing"],
+    credentialId: "KMTFKQ8CAPFK",
+    certificateFile: `${cleanBase}certificates/intro-microsoft-azure-cloud-services.pdf`,
+    thumbnailFile: `${cleanBase}certificates/thumbs/intro-microsoft-azure-cloud-services.jpg`,
+    verificationUrl: "https://coursera.org/verify/KMTFKQ8CAPFK",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-computer-networking",
+    title: "The Bits and Bytes of Computer Networking",
+    issuer: "Google",
+    platform: "Coursera",
+    category: "Other Technical Skills",
+    categories: ["Other Technical Skills"],
+    completionDate: "Nov 28, 2026",
+    skills: ["Computer Networking", "Network Fundamentals"],
+    credentialId: "VC7LPHLUYNAO",
+    certificateFile: `${cleanBase}certificates/bits-bytes-computer-networking.pdf`,
+    thumbnailFile: `${cleanBase}certificates/thumbs/bits-bytes-computer-networking.jpg`,
+    verificationUrl: "https://coursera.org/verify/VC7LPHLUYNAO",
+    type: "Certification",
+    status: "Verified"
+  }
+];
+
+export const industryCredentials = [
+  {
+    id: "cred-extrabts",
     title: "Internship Certificate",
     issuer: "ExtraBTS",
     duration: "124 Hours (12/12/2025 - 10/01/2026)",
     field: "Frontend Web Development & Python/Django",
-    status: "Verified",
-    type: "Industry Internship"
+    category: "Other Technical Skills",
+    categories: ["Other Technical Skills", "Python & Programming"],
+    status: "CV Verified",
+    type: "Industry Internship Record",
+    certificateFile: ""
   },
   {
+    id: "cred-panchal",
     title: "Experience Certificate",
     issuer: "Panchal Technical Engineering Service Private Limited",
     duration: "2024 - Present",
     field: "IT, Store & Accounts Operations",
-    status: "Verified",
-    type: "Professional Employment"
+    category: "Other Technical Skills",
+    categories: ["Other Technical Skills"],
+    status: "CV Verified",
+    type: "Professional Employment Record",
+    certificateFile: ""
+  }
+];
+
+export const workshops = [
+  {
+    id: "workshop-mca-timetable-assistant",
+    title: "MCA Timetable Intelligent Assistant — Single-Agent AI Project",
+    organizer: "",
+    participationDate: "October 2026",
+    categories: ["Workshops", "Artificial Intelligence", "Cloud & Databricks", "Python & Programming"],
+    technologies: [
+      "Python",
+      "Databricks",
+      "Databricks Foundation Model API",
+      "Unity Catalog",
+      "Streamlit",
+      "SQL"
+    ],
+    description: "Developed as a workshop-based single tool-calling AI agent on Databricks with a Streamlit web interface. Answers natural-language questions about the MCA Department's class timetable using SQL-backed intent detection, track filtering, conflict detection, and conversation memory.",
+    githubUrl: "https://github.com/madd021/MCA-Timetable-Intelligent-Assistant",
+    demoUrl: "",
+    type: "Workshop Project"
   }
 ];
 

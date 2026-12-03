@@ -10,7 +10,7 @@ const navItems = [
   { name: 'Project', href: '#project' },
   { name: 'Experience', href: '#experience' },
   { name: 'Education', href: '#education' },
-  { name: 'Certificates', href: '#certificates' },
+  { name: 'Certifications', href: '#certifications' },
   { name: 'Contact', href: '#contact' },
 ];
 
