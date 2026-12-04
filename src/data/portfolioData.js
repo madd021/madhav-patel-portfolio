@@ -460,6 +460,21 @@ export const education = [
 
 export const certifications = [
   {
+    id: "cert-django-meta",
+    title: "Django Web Framework",
+    issuer: "Meta",
+    platform: "Coursera",
+    category: "Python & Programming",
+    categories: ["Python & Programming"],
+    completionDate: "Dec 3, 2026",
+    skills: ["Django", "Python", "Web Development"],
+    credentialId: "K9RVQ13BJPVF",
+    certificateFile: `${cleanBase}certificates/django-web-framework.pdf`,
+    verificationUrl: "https://coursera.org/verify/K9RVQ13BJPVF",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
     id: "cert-power-bi",
     title: "Data Analysis and Visualization with Power BI",
     issuer: "Microsoft",
@@ -470,7 +485,6 @@ export const certifications = [
     skills: ["Power BI", "Data Analysis", "Data Visualization"],
     credentialId: "9GWMPSEF6LD0",
     certificateFile: `${cleanBase}certificates/data-analysis-visualization-power-bi.pdf`,
-    thumbnailFile: `${cleanBase}certificates/thumbs/data-analysis-visualization-power-bi.jpg`,
     verificationUrl: "https://coursera.org/verify/9GWMPSEF6LD0",
     type: "Certification",
     status: "Verified"
@@ -486,7 +500,6 @@ export const certifications = [
     skills: ["Python", "Data Analysis", "Data Visualization"],
     credentialId: "N8F84T2QDQ8Q",
     certificateFile: `${cleanBase}certificates/understanding-visualizing-data-python.pdf`,
-    thumbnailFile: `${cleanBase}certificates/thumbs/understanding-visualizing-data-python.jpg`,
     verificationUrl: "https://coursera.org/verify/N8F84T2QDQ8Q",
     type: "Certification",
     status: "Verified"
@@ -502,7 +515,6 @@ export const certifications = [
     skills: ["Microsoft Azure", "Cloud Services", "Cloud Computing"],
     credentialId: "KMTFKQ8CAPFK",
     certificateFile: `${cleanBase}certificates/intro-microsoft-azure-cloud-services.pdf`,
-    thumbnailFile: `${cleanBase}certificates/thumbs/intro-microsoft-azure-cloud-services.jpg`,
     verificationUrl: "https://coursera.org/verify/KMTFKQ8CAPFK",
     type: "Certification",
     status: "Verified"
@@ -518,7 +530,6 @@ export const certifications = [
     skills: ["Computer Networking", "Network Fundamentals"],
     credentialId: "VC7LPHLUYNAO",
     certificateFile: `${cleanBase}certificates/bits-bytes-computer-networking.pdf`,
-    thumbnailFile: `${cleanBase}certificates/thumbs/bits-bytes-computer-networking.jpg`,
     verificationUrl: "https://coursera.org/verify/VC7LPHLUYNAO",
     type: "Certification",
     status: "Verified"
