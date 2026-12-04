@@ -35,7 +35,6 @@ export default function FeaturedProject() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          data-cursor="project"
           className="relative rounded-3xl glass-panel border border-cyan-500/25 overflow-hidden shadow-2xl"
         >
           {/* Top Decorative Header */}

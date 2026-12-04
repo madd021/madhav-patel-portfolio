@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import Preloader from './components/Preloader';
 import Navbar from './components/Navbar';
-import CustomCursor from './components/CustomCursor';
 import DynamicBackground from './components/DynamicBackground';
 import CVModal from './components/CVModal';
 import EasterEggTerminal from './components/EasterEggTerminal';
@@ -26,15 +25,12 @@ export default function App() {
   const [isEasterEggOpen, setIsEasterEggOpen] = useState(false);
 
   return (
-    <div className="relative min-h-screen bg-dark-950 text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+    <div className="relative min-h-screen bg-dark-950 text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-clip">
       
       {/* 1. Fast Terminal Preloader (<2s) */}
       {isLoading && <Preloader onComplete={() => setIsLoading(false)} />}
 
-      {/* 2. Desktop-Only Custom Cursor */}
-      <CustomCursor />
-
-      {/* 3. Dynamic Background Canvas with particles & grid */}
+      {/* 2. Dynamic Background Canvas with particles & grid */}
       <DynamicBackground />
 
       {/* 4. Sticky Header Navigation */}

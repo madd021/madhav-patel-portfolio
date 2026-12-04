@@ -6,12 +6,18 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+}
+
 body {
-  background: radial-gradient(ellipse at 50% -10%, #0e1b42 0%, #06091d 45%, #02040b 100%);
-  background-attachment: fixed;
+  background-color: #02040b;
   color: #f1f5f9;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Custom minimal scrollbar */
@@ -46,10 +52,10 @@ body {
 .ambient-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(125px);
+  filter: blur(90px);
   pointer-events: none;
-  will-change: transform, opacity;
-  mix-blend-mode: screen;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .orb-1 {
@@ -168,14 +174,14 @@ body {
 
 /* Glassmorphism surfaces */
 .glass-panel {
-  background: rgba(10, 18, 36, 0.7);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(10, 18, 36, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(56, 189, 248, 0.12);
 }
 
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .glass-panel-hover:hover {

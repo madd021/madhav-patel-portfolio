@@ -21,12 +21,12 @@ export default function Navbar({ onOpenCV, onTriggerEasterEgg }) {
   const [logoClicks, setLogoClicks] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 40) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
+    let rafId = null;
+
+    const updateOnScroll = () => {
+      rafId = null;
+      const scrolled = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
 
       // Track active section
       const sections = navItems.map(item => item.href.substring(1));
@@ -35,14 +35,23 @@ export default function Navbar({ onOpenCV, onTriggerEasterEgg }) {
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
-          setActiveSection(sections[i]);
+          setActiveSection((prev) => (prev === sections[i] ? prev : sections[i]));
           break;
         }
       }
     };
 
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateOnScroll);
+      }
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleLogoClick = () => {

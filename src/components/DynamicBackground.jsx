@@ -17,26 +17,9 @@ export default function DynamicBackground() {
 
     // Responsive particle count
     const isMobile = window.innerWidth < 768;
-    const particleCount = prefersReducedMotion ? 16 : isMobile ? 28 : 65;
-    const maxDistance = isMobile ? 85 : 130;
+    const particleCount = prefersReducedMotion ? 16 : isMobile ? 24 : 52;
+    const maxDistance = isMobile ? 85 : 125;
     const colors = ['#38bdf8', '#06b6d4', '#818cf8', '#34d399', '#c084fc'];
-
-    const mousePos = { x: -1000, y: -1000, active: false };
-
-    const handleMouseMove = (e) => {
-      mousePos.x = e.clientX;
-      mousePos.y = e.clientY;
-      mousePos.active = true;
-      document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-      document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
-    };
-
-    const handleMouseLeave = () => {
-      mousePos.active = false;
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseleave', handleMouseLeave);
 
     const particles = [];
     for (let i = 0; i < particleCount; i++) {
@@ -55,7 +38,7 @@ export default function DynamicBackground() {
 
     // Data packets traveling along edges
     const dataPackets = [];
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 8; i++) {
       dataPackets.push({
         p1Idx: Math.floor(Math.random() * particleCount),
         p2Idx: Math.floor(Math.random() * particleCount),
@@ -67,7 +50,7 @@ export default function DynamicBackground() {
     // Floating upward code glyphs
     const codeGlyphs = ['01', 'λ', 'def', 'AI', '∇', '{}', 'class', 'RAG', 'LLM', 'return', 'py'];
     const floatingTokens = [];
-    const tokenCount = isMobile ? 8 : 16;
+    const tokenCount = isMobile ? 8 : 14;
     for (let i = 0; i < tokenCount; i++) {
       floatingTokens.push({
         x: Math.random() * width,
@@ -84,7 +67,7 @@ export default function DynamicBackground() {
       height = canvas.height = window.innerHeight;
     };
 
-    window.addEventListener('resize', handleResize);
+    window.addEventListener('resize', handleResize, { passive: true });
 
     let animTime = 0;
 
@@ -93,10 +76,10 @@ export default function DynamicBackground() {
       animTime += 0.02;
 
       // Draw floating code glyphs
+      ctx.font = '11px "JetBrains Mono", monospace';
       for (let i = 0; i < floatingTokens.length; i++) {
         const t = floatingTokens[i];
         ctx.fillStyle = `rgba(56, 189, 248, ${t.alpha})`;
-        ctx.font = `${t.size}px "JetBrains Mono", monospace`;
         ctx.fillText(t.text, t.x, t.y);
 
         t.y += t.vy;
@@ -106,7 +89,7 @@ export default function DynamicBackground() {
         }
       }
 
-      // Proximity connection lines & data network
+      // Proximity connection lines
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
@@ -123,28 +106,9 @@ export default function DynamicBackground() {
             ctx.stroke();
           }
         }
-
-        // Connect to mouse cursor
-        if (mousePos.active) {
-          const mdx = particles[i].x - mousePos.x;
-          const mdy = particles[i].y - mousePos.y;
-          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mDist < 160) {
-            const mAlpha = (1 - mDist / 160) * 0.35;
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(mousePos.x, mousePos.y);
-            ctx.strokeStyle = `rgba(6, 182, 212, ${mAlpha})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-
-            particles[i].x += (mdx / mDist) * 0.25;
-            particles[i].y += (mdy / mDist) * 0.25;
-          }
-        }
       }
 
-      // Render traveling data transmission packets
+      // Render traveling data transmission packets (soft halo without expensive shadowBlur)
       for (let k = 0; k < dataPackets.length; k++) {
         const dp = dataPackets[k];
         const p1 = particles[dp.p1Idx];
@@ -165,12 +129,14 @@ export default function DynamicBackground() {
             const curY = p1.y + (p2.y - p1.y) * dp.progress;
 
             ctx.beginPath();
+            ctx.arc(curX, curY, 4, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+            ctx.fill();
+
+            ctx.beginPath();
             ctx.arc(curX, curY, 1.8, 0, Math.PI * 2);
             ctx.fillStyle = '#67e8f9';
-            ctx.shadowBlur = 6;
-            ctx.shadowColor = '#38bdf8';
             ctx.fill();
-            ctx.shadowBlur = 0;
           } else {
             dp.p1Idx = Math.floor(Math.random() * particleCount);
             dp.p2Idx = Math.floor(Math.random() * particleCount);
@@ -209,23 +175,15 @@ export default function DynamicBackground() {
 
     return () => {
       window.removeEventListener('resize', handleResize);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseleave', handleMouseLeave);
       cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_-10%,#0e1b42_0%,#06091d_45%,#02040b_100%)]">
-      {/* Interactive Mouse Flashlight Aura */}
-      <div 
-        id="mouse-spotlight" 
-        className="fixed inset-0 pointer-events-none z-0"
-        style={{
-          background: 'radial-gradient(700px circle at var(--mouse-x, 50vw) var(--mouse-y, 30vh), rgba(6, 182, 212, 0.14), rgba(99, 102, 241, 0.07), transparent 70%)'
-        }}
-      />
-
+    <div
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden bg-[radial-gradient(ellipse_at_50%_-10%,#0e1b42_0%,#06091d_45%,#02040b_100%)]"
+      style={{ contain: 'strict', transform: 'translate3d(0, 0, 0)' }}
+    >
       {/* Ambient Animated Nebula Orbs */}
       <div className="ambient-orb orb-1" />
       <div className="ambient-orb orb-2" />
@@ -238,7 +196,7 @@ export default function DynamicBackground() {
       {/* Cyber Grid pattern */}
       <div className="cyber-grid absolute inset-0 opacity-80" />
 
-      {/* Interactive Canvas */}
+      {/* Background Particle Canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 block w-full h-full opacity-85" />
     </div>
   );
