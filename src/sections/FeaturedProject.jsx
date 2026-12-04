@@ -25,7 +25,7 @@ export default function FeaturedProject() {
         <SectionHeader
           badge="// 04. FEATURED WORK"
           title="Featured Projects"
-          subtitle="Full-stack web applications spanning Python/Django backend systems and modern React + Express/Prisma architectures."
+          subtitle="Full-stack web platforms, single-agent Databricks AI tooling, and Data Science & ML notebooks spanning Python, Django, React, and Scikit-learn."
         />
 
         <div className="space-y-10">

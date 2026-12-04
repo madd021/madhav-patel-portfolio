@@ -278,7 +278,102 @@ export const parthProject = {
   }
 };
 
-export const projects = [featuredProject, parthProject];
+export const timetableAssistantProject = {
+  id: "mca-timetable-assistant",
+  name: "MCA Timetable Intelligent Assistant",
+  categoryLabel: "Single-Agent AI & Databricks App",
+  tagline: "Natural-Language MCA Class Timetable Assistant powered by Databricks & Streamlit",
+  tag: "AI Agent Project",
+  status: "Completed",
+  isInDevelopment: false,
+  techStack: ["Python", "Databricks", "Foundation Model API", "Unity Catalog", "Streamlit", "SQL"],
+  overview: "Built an AI-powered chatbot during a hands-on workshop that answers natural-language questions about the MCA Department's class timetable. Architected as a single tool-calling agent on Databricks with a Streamlit web interface.",
+  role: "AI Agent & Tooling Developer",
+  architectureNotes: "Combines a Databricks Foundation Model API client (databricks-gpt-oss-120b) with a safe SELECT-only SQL query tool over Unity Catalog, conversation follow-up memory, conflict detection, and formatted week/break views.",
+  highlights: [
+    "Single tool-calling AI agent answering natural-language timetable queries",
+    "Safe SELECT-only SQL query tool with intent detection & guardrails",
+    "Conversation memory resolving follow-up questions across turns",
+    "Track filtering for Cloud Computing, Data Science & Cyber Security",
+    "Lab session markers, fixed break slots & schedule conflict detection",
+    "Interactive Streamlit web interface backed by Databricks Unity Catalog"
+  ],
+  links: {
+    github: "https://github.com/madd021/MCA-Timetable-Intelligent-Assistant",
+    isGithubPlaceholder: false,
+    demo: "",
+    isDemoPlaceholder: false
+  },
+  blueprint: {
+    windowTitle: "MCA-Timetable-Intelligent-Assistant/src",
+    lines: [
+      { text: "# Single Tool-Calling Agent on Databricks", tone: "muted" },
+      { text: "class MCATimetableAgent:", tone: "keyword" },
+      { text: "    model = 'databricks-gpt-oss-120b'", tone: "normal" },
+      { text: "    catalog = 'workspace.default.mca_timetable'", tone: "normal" },
+      { text: "    def answer(self, query, memory):", tone: "fn" },
+      { text: "        sql = self.sql_tool.sanitize_and_query(query)", tone: "normal" },
+      { text: "        return self.formatter.render_schedule(sql)", tone: "accent" }
+    ],
+    stats: [
+      { label: "Platform", value: "Databricks Apps" },
+      { label: "Interface", value: "Streamlit UI" }
+    ],
+    footerStatus: "Workshop Single-Agent AI Build"
+  }
+};
+
+export const evAnalysisProject = {
+  id: "ev-analysis",
+  name: "EV_ANALYSIS",
+  categoryLabel: "Data Science & Predictive Modeling",
+  tagline: "Electric Vehicle Market EDA & Linear Regression Range Prediction",
+  tag: "Data Science",
+  status: "Completed",
+  isInDevelopment: false,
+  techStack: ["Python", "Pandas", "Seaborn", "Matplotlib", "Scikit-learn", "Jupyter Notebook"],
+  overview: "Conducted end-to-end data cleaning, exploratory data analysis, and supervised machine learning regression in Python on an electric vehicle dataset (final-data.csv) to analyze EV specifications and predict driving range (Range_Km).",
+  role: "Data Analysis & ML Modeling",
+  architectureNotes: "Cleaned invalid negative/zero battery, charging, and range entries with median imputation in Pandas, generated univariate/bivariate/pairplot and correlation heatmap visualizations, and trained an 80/20 LinearRegression pipeline evaluated with MSE, MAE, and R² score.",
+  highlights: [
+    "Data validation filtering negative/zero metrics + median imputation",
+    "Univariate Range_Km histogram with KDE & Battery vs Range scatter plot",
+    "Multivariate Seaborn pairplot & annotated numeric correlation heatmap",
+    "Feature selection across Battery_Capacity_kWh, Charging_Time, Price & Warranty",
+    "80/20 train-test split with Scikit-learn LinearRegression modeling",
+    "Model evaluation (MSE, MAE, R² Score) & Actual vs Predicted diagnostic plot"
+  ],
+  links: {
+    github: "https://github.com/madd021/EV_ANALYSIS",
+    isGithubPlaceholder: false,
+    demo: "",
+    isDemoPlaceholder: false
+  },
+  blueprint: {
+    windowTitle: "EV_ANALYSIS/Untitled.ipynb",
+    lines: [
+      { text: "# EV Range Prediction Pipeline", tone: "muted" },
+      { text: "X = df[['Battery_Capacity_kWh', 'Charging_Time_Hours',", tone: "keyword" },
+      { text: "        'Price_INR', 'Warranty_Years']]", tone: "normal" },
+      { text: "y = df['Range_Km']", tone: "normal" },
+      { text: "model = LinearRegression().fit(X_train, y_train)", tone: "fn" },
+      { text: "y_pred = model.predict(X_test)", tone: "normal" },
+      { text: "r2 = r2_score(y_test, y_pred)", tone: "accent" }
+    ],
+    stats: [
+      { label: "EDA Stack", value: "Pandas · Seaborn" },
+      { label: "ML Model", value: "LinearRegression" }
+    ],
+    footerStatus: "Jupyter Notebook · EDA & Regression"
+  }
+};
+
+export const projects = [
+  featuredProject,
+  parthProject,
+  timetableAssistantProject,
+  evAnalysisProject
+];
 
 export const experiences = [
   {
