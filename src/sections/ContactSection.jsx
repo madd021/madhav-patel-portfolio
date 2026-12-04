@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Mail,
   Phone,
@@ -11,33 +11,13 @@ import {
   Linkedin,
   ArrowUpRight,
   MessageSquare,
-  AlertCircle,
   Loader2,
   CheckCircle2
 } from 'lucide-react';
 import SectionHeader from '../components/SectionHeader';
-import { personalInfo, emailJsConfig } from '../data/portfolioData';
+import { personalInfo, contactFormConfig } from '../data/portfolioData';
 
-const EMAILJS_ENDPOINT = 'https://api.emailjs.com/api/v1.0/email/send';
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-async function sendEmailJsRequest({ serviceId, templateId, publicKey, templateParams }) {
-  const response = await fetch(EMAILJS_ENDPOINT, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      service_id: serviceId,
-      template_id: templateId,
-      user_id: publicKey,
-      template_params: templateParams
-    })
-  });
-
-  if (!response.ok) {
-    const errorText = await response.text().catch(() => '');
-    throw new Error(errorText || `Email service returned status ${response.status}`);
-  }
-}
 
 export default function ContactSection() {
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -51,15 +31,27 @@ export default function ContactSection() {
   });
   const [fieldErrors, setFieldErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState({
-    type: 'idle', // 'idle' | 'success' | 'error' | 'mailto_fallback'
-    message: '',
-    sentToEmail: ''
-  });
+  const [isSent, setIsSent] = useState(false);
+  const [nextUrl, setNextUrl] = useState('');
 
-  const isEmailServiceConfigured = Boolean(
-    emailJsConfig.serviceId && emailJsConfig.templateId && emailJsConfig.publicKey
-  );
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL || '/';
+    const cleanBase = base.endsWith('/') ? base : `${base}/`;
+    setNextUrl(`${window.location.origin}${cleanBase}?sent=1#contact`);
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('sent') === '1') {
+      setIsSent(true);
+      params.delete('sent');
+      const query = params.toString();
+      const cleaned = `${window.location.pathname}${query ? `?${query}` : ''}#contact`;
+      window.history.replaceState(null, '', cleaned);
+      const section = document.getElementById('contact');
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  }, []);
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(personalInfo.email);
@@ -73,21 +65,13 @@ export default function ContactSection() {
     setTimeout(() => setCopiedPhone(false), 2000);
   };
 
-  const buildMailtoHref = () => {
-    const subjectText = formState.subject.trim()
-      ? `${formState.subject.trim()} — from ${formState.name.trim() || 'Portfolio Visitor'}`
-      : `Portfolio Inquiry from ${formState.name.trim() || 'Portfolio Visitor'}`;
-    const bodyText = `Name: ${formState.name.trim()}\nEmail: ${formState.email.trim()}\n\nMessage:\n${formState.message.trim()}`;
-    return `mailto:${personalInfo.email}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
-  };
-
   const validateForm = () => {
     const errors = {};
     if (formState.name.trim().length < 2) {
       errors.name = 'Please enter your name (at least 2 characters).';
     }
     if (!EMAIL_REGEX.test(formState.email.trim())) {
-      errors.email = 'Please enter a valid email address so you can receive a confirmation copy.';
+      errors.email = 'Please enter a valid email address to receive your confirmation copy.';
     }
     if (formState.message.trim().length < 5) {
       errors.message = 'Please enter a message (at least 5 characters).';
@@ -100,99 +84,26 @@ export default function ContactSection() {
     if (fieldErrors[field]) {
       setFieldErrors((prev) => ({ ...prev, [field]: '' }));
     }
-    if (submitStatus.type === 'error') {
-      setSubmitStatus({ type: 'idle', message: '', sentToEmail: '' });
-    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (isSubmitting) return;
+  const handleSubmit = (e) => {
+    if (isSubmitting) {
+      e.preventDefault();
+      return;
+    }
 
     const errors = validateForm();
     if (Object.keys(errors).length > 0) {
+      e.preventDefault();
       setFieldErrors(errors);
       return;
     }
 
-    const cleanName = formState.name.trim();
-    const cleanEmail = formState.email.trim();
-    const cleanSubject = formState.subject.trim() || `Portfolio Inquiry from ${cleanName}`;
-    const cleanMessage = formState.message.trim();
-
-    if (!isEmailServiceConfigured) {
-      setSubmitStatus({
-        type: 'mailto_fallback',
-        message: 'Direct automated email delivery is not configured on this deployment yet. Click below to send via your email app directly to Madhav.',
-        sentToEmail: cleanEmail
-      });
-      return;
-    }
-
     setIsSubmitting(true);
-    setSubmitStatus({ type: 'idle', message: '', sentToEmail: '' });
-
-    const commonParams = {
-      name: cleanName,
-      from_name: cleanName,
-      email: cleanEmail,
-      from_email: cleanEmail,
-      reply_to: cleanEmail,
-      to_name: personalInfo.displayName,
-      to_email: personalInfo.email,
-      subject: cleanSubject,
-      message: cleanMessage,
-      notes: cleanMessage
-    };
-
-    try {
-      // 1. Send inquiry to Madhav (and triggers EmailJS Linked Auto-Reply if enabled on templateId)
-      await sendEmailJsRequest({
-        serviceId: emailJsConfig.serviceId,
-        templateId: emailJsConfig.templateId,
-        publicKey: emailJsConfig.publicKey,
-        templateParams: commonParams
-      });
-
-      // 2. If a dedicated auto-reply template ID is configured separately, send confirmation copy to sender
-      let autoReplySent = !emailJsConfig.autoReplyTemplateId;
-      if (emailJsConfig.autoReplyTemplateId) {
-        try {
-          await sendEmailJsRequest({
-            serviceId: emailJsConfig.serviceId,
-            templateId: emailJsConfig.autoReplyTemplateId,
-            publicKey: emailJsConfig.publicKey,
-            templateParams: {
-              ...commonParams,
-              to_name: cleanName,
-              to_email: cleanEmail,
-              reply_to: personalInfo.email
-            }
-          });
-          autoReplySent = true;
-        } catch {
-          autoReplySent = false;
-        }
-      }
-
-      setSubmitStatus({
-        type: 'success',
-        sentToEmail: cleanEmail,
-        message: autoReplySent
-          ? `Your message was delivered to ${personalInfo.email} and a confirmation copy was sent to ${cleanEmail}.`
-          : `Your message was delivered to ${personalInfo.email}. (Confirmation copy to ${cleanEmail} could not be sent separately.)`
-      });
-      setFormState({ name: '', email: '', subject: '', message: '' });
-    } catch {
-      setSubmitStatus({
-        type: 'error',
-        sentToEmail: cleanEmail,
-        message: 'Could not send email automatically right now. You can retry or open your email client below.'
-      });
-    } finally {
-      setIsSubmitting(false);
-    }
   };
+
+  const computedSubject =
+    formState.subject.trim() || `Portfolio Inquiry from ${formState.name.trim() || 'Visitor'}`;
 
   return (
     <section id="contact" className="py-24 relative overflow-hidden bg-dark-900/40">
@@ -333,7 +244,7 @@ export default function ContactSection() {
 
           </div>
 
-          {/* Right Column: Interactive Direct Message Form */}
+          {/* Right Column: FormSubmit Dual-Delivery Contact Form */}
           <div className="lg:col-span-6">
             <div className="p-6 sm:p-8 rounded-2xl glass-panel border border-cyan-500/20 shadow-xl">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-800">
@@ -342,66 +253,51 @@ export default function ContactSection() {
                   <h3 className="text-sm font-display font-bold text-white">Send Direct Message</h3>
                 </div>
                 <span className="text-[11px] font-mono text-cyan-400">
-                  {isEmailServiceConfigured ? 'Dual Copy: You + Madhav' : 'Direct Email Dispatch'}
+                  Sends to Madhav + Auto-Reply Copy
                 </span>
               </div>
 
-              {submitStatus.type === 'success' ? (
+              {isSent ? (
                 <div className="py-10 text-center space-y-4" role="status" aria-live="polite">
                   <div className="w-12 h-12 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h4 className="text-lg font-display font-bold text-white">Message Sent!</h4>
+                  <h4 className="text-lg font-display font-bold text-white">Message Sent Successfully!</h4>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
-                    {submitStatus.message}
+                    Your inquiry has been submitted to <strong className="text-cyan-300">{personalInfo.email}</strong>, and an automatic confirmation copy has been sent to your email address.
                   </p>
                   <button
                     type="button"
-                    onClick={() => setSubmitStatus({ type: 'idle', message: '', sentToEmail: '' })}
+                    onClick={() => setIsSent(false)}
                     className="mt-2 px-4 py-2 rounded-lg bg-dark-850 hover:bg-dark-800 border border-slate-700 text-xs font-mono text-cyan-400 hover:text-cyan-300 transition cursor-pointer"
                   >
                     Send Another Note
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4 font-sans text-xs">
-                  {submitStatus.type === 'error' && (
-                    <div
-                      role="alert"
-                      className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-200 text-xs space-y-2"
-                    >
-                      <div className="flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0 mt-0.5" />
-                        <span>{submitStatus.message}</span>
-                      </div>
-                      <a
-                        href={buildMailtoHref()}
-                        className="inline-flex items-center gap-1.5 text-cyan-300 hover:text-cyan-200 font-mono underline underline-offset-4"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Send via your Email App instead</span>
-                      </a>
-                    </div>
-                  )}
-
-                  {submitStatus.type === 'mailto_fallback' && (
-                    <div
-                      role="status"
-                      className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-2.5"
-                    >
-                      <div className="flex items-start gap-2">
-                        <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-                        <span>{submitStatus.message}</span>
-                      </div>
-                      <a
-                        href={buildMailtoHref()}
-                        className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-cyan-500 text-dark-950 font-mono font-bold text-xs hover:bg-cyan-400 transition"
-                      >
-                        <Mail className="w-3.5 h-3.5" />
-                        <span>Open Email Draft to {personalInfo.email}</span>
-                      </a>
-                    </div>
-                  )}
+                <form
+                  action={contactFormConfig.actionUrl}
+                  method="POST"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-4 font-sans text-xs"
+                >
+                  {/* FormSubmit hidden configuration fields */}
+                  <input type="hidden" name="_subject" value={computedSubject} />
+                  <input type="hidden" name="_template" value="table" />
+                  <input
+                    type="hidden"
+                    name="_autoresponse"
+                    value={contactFormConfig.autoResponseMessage}
+                  />
+                  {nextUrl && <input type="hidden" name="_next" value={nextUrl} />}
+                  <input
+                    type="text"
+                    name="_honey"
+                    style={{ display: 'none' }}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
@@ -484,7 +380,7 @@ export default function ContactSection() {
                       aria-invalid={Boolean(fieldErrors.message)}
                       value={formState.message}
                       onChange={(e) => handleFieldChange('message', e.target.value)}
-                      placeholder="Write your message here — you will also receive a confirmation copy by email once EmailJS is connected..."
+                      placeholder="Write your message here — both Madhav and your email address will receive a confirmation..."
                       className={`w-full px-4 py-3 rounded-xl bg-dark-900/90 border focus:outline-none text-slate-100 text-sm placeholder:text-slate-600 transition ${
                         fieldErrors.message
                           ? 'border-red-500/70 focus:border-red-400'
@@ -506,7 +402,7 @@ export default function ContactSection() {
                     {isSubmitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending Message...</span>
+                        <span>Submitting Message...</span>
                       </>
                     ) : (
                       <>

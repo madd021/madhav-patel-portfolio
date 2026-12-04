@@ -688,9 +688,8 @@ export const languages = [
   { name: "Hindi", proficiency: "Professional Working Proficiency" }
 ];
 
-export const emailJsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || "",
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "",
-  autoReplyTemplateId: import.meta.env.VITE_EMAILJS_AUTOREPLY_TEMPLATE_ID || "",
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || ""
+export const contactFormConfig = {
+  actionUrl: "https://formsubmit.co/madhav.ptl026@gmail.com",
+  autoResponseMessage:
+    "Thank you for contacting Madhav Patel! Your message has been received along with a copy for your reference, and Madhav will reply promptly."
 };
