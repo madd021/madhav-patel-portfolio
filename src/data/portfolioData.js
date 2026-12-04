@@ -186,9 +186,13 @@ export const skillCategories = [
 ];
 
 export const featuredProject = {
+  id: "univo",
   name: "UNIVO",
+  categoryLabel: "Full-Stack Community Platform",
   tagline: "Interactive Digital Community-Building Platform",
   tag: "Major Project",
+  status: "Live & Deployed",
+  isInDevelopment: false,
   techStack: ["Python", "Django", "SQLite / Database", "HTML", "CSS", "JavaScript"],
   overview: "Developed a community-building platform named UNIVO, designed to connect and engage users through an interactive digital community. Worked extensively on backend functionality and management features using Python and Django.",
   role: "Backend & Management Features Developer",
@@ -206,8 +210,75 @@ export const featuredProject = {
     isGithubPlaceholder: false,
     demo: "https://univo-9ug7.onrender.com/",
     isDemoPlaceholder: false
+  },
+  blueprint: {
+    windowTitle: "univo_app/backend",
+    lines: [
+      { text: "# Django Core Architecture", tone: "muted" },
+      { text: "class CommunityHub(models.Model):", tone: "keyword" },
+      { text: "    title = models.CharField(max_length=200)", tone: "normal" },
+      { text: "    creator = models.ForeignKey(User)", tone: "normal" },
+      { text: "    created_at = models.DateTimeField()", tone: "normal" },
+      { text: "    is_moderated = models.BooleanField()", tone: "normal" },
+      { text: "# Interactive engagement router", tone: "muted" },
+      { text: "def get_community_feed(request):", tone: "fn" },
+      { text: "    return render(request, 'univo/feed.html')", tone: "accent" }
+    ],
+    stats: [
+      { label: "Framework", value: "Django 4.x" },
+      { label: "Database", value: "Relational ORM" }
+    ],
+    footerStatus: "Validated in Production Workflow"
   }
 };
+
+export const parthProject = {
+  id: "parth-engineering-service",
+  name: "Parth Engineering Service",
+  categoryLabel: "Corporate Web Platform & Admin System",
+  tagline: "Full-Stack Engineering Services Portal, Product Catalog & Quote Workflow",
+  tag: "Active Build",
+  status: "In Development",
+  isInDevelopment: true,
+  techStack: ["React", "Vite", "Tailwind CSS", "Express.js", "Prisma", "SQLite"],
+  overview: "Currently developing a full-stack web platform for Parth Engineering Service (repository: parth)—featuring precision structural engineering service pages, authorized brand & product catalogs, quote requests, an interactive assistant, and a protected admin dashboard.",
+  role: "Full-Stack Developer (Frontend SPA, REST API & Admin Dashboard)",
+  architectureNotes: "Monorepo architecture combining a code-split React + React Query frontend with an Express 5 REST API, Prisma ORM, SQLite database, JWT authentication, and automated Nodemailer quote notifications.",
+  highlights: [
+    "Code-split React public pages (Services, Products, Brands, Projects, Gallery)",
+    "Protected admin portal managing products, services, brands, team & quotes",
+    "Express 5 REST API with JWT authentication & Helmet/CORS middleware",
+    "Prisma ORM relational schema with SQLite persistence & seed scripts",
+    "Interactive AgenticChatbot assistant & GSAP / Framer Motion animations",
+    "Request-a-Quote workflow with file uploads & Nodemailer notifications"
+  ],
+  links: {
+    github: "https://github.com/madd021/parth",
+    isGithubPlaceholder: false,
+    demo: "",
+    isDemoPlaceholder: false
+  },
+  blueprint: {
+    windowTitle: "parth/backend & frontend",
+    lines: [
+      { text: "// Express 5 + Prisma Monorepo", tone: "muted" },
+      { text: "app.use('/api/products', productRoutes);", tone: "keyword" },
+      { text: "app.use('/api/services', serviceRoutes);", tone: "normal" },
+      { text: "app.use('/api/brands', brandRoutes);", tone: "normal" },
+      { text: "app.use('/api/quotes', quoteRoutes);", tone: "normal" },
+      { text: "// Lazy-loaded React SPA + Admin", tone: "muted" },
+      { text: "<Route path='/products' element={<Products />} />", tone: "fn" },
+      { text: "<Route path='/admin' element={<AdminLayout />} />", tone: "accent" }
+    ],
+    stats: [
+      { label: "Frontend", value: "React + Vite" },
+      { label: "Backend", value: "Express + Prisma" }
+    ],
+    footerStatus: "Currently Working On It · GitHub Active"
+  }
+};
+
+export const projects = [featuredProject, parthProject];
 
 export const experiences = [
   {
