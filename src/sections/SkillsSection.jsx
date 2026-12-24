@@ -126,7 +126,7 @@ export default function SkillsSection() {
                           <span className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
                           {skill.level}
                         </span>
-                        <span className="text-[10px] text-slate-600">CV Verified</span>
+                        <span className="text-[10px] text-slate-600">{skill.source || 'CV Verified'}</span>
                       </div>
                     </motion.div>
                   ))}
@@ -141,7 +141,7 @@ export default function SkillsSection() {
         <div className="mt-12 p-4 rounded-xl bg-dark-900/60 border border-slate-800 flex items-start gap-3 text-xs text-slate-400 max-w-2xl">
           <Info className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
           <p>
-            No fabricated percentage bars (such as "95% Python"). Every skill listed corresponds to real-world projects (UNIVO), enterprise operations at Panchal Technical Engineering Service, or active postgraduate study.
+            No fabricated percentage bars (such as "95% Python"). Every skill listed corresponds to real-world projects (UNIVO), enterprise operations at Panchal Technical Engineering Service, verified certificates, or active postgraduate study.
           </p>
         </div>
 

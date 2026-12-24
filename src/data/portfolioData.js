@@ -130,6 +130,13 @@ export const skillCategories = [
         description: "Fundamental client-server architecture, HTTP requests, frontend-backend integration, and responsive interface design.",
         level: "Full-Stack Basics",
         badge: "Practical"
+      },
+      {
+        name: "Tailwind CSS",
+        description: "Utility-first CSS styling for building responsive web components and modern UI layouts using AI-assisted workflows.",
+        level: "Coursework & Practical",
+        badge: "UI Styling",
+        source: "LinkedIn Learning"
       }
     ]
   },
@@ -149,6 +156,34 @@ export const skillCategories = [
         description: "Understanding prompting methodologies, model APIs, token contexts, and integrating LLMs into Python scripts.",
         level: "Actively Learning",
         badge: "Emerging"
+      },
+      {
+        name: "Prompt Engineering & AI Prompting",
+        description: "Structuring clear instructions, context, and iterative prompts for generative AI models including Google Gemini.",
+        level: "Actively Learning",
+        badge: "Generative AI",
+        source: "LinkedIn Learning"
+      },
+      {
+        name: "Custom GPTs & Chatbot Development",
+        description: "Designing task-focused custom GPT assistants and conversational chatbot workflows through hands-on AI exercises.",
+        level: "Actively Learning",
+        badge: "Hands-On AI",
+        source: "LinkedIn Learning"
+      },
+      {
+        name: "Generative AI Tools & Decision-Making",
+        description: "Applying generative AI tools to structure analytical thinking, evaluate options, and support everyday problem solving.",
+        level: "Actively Learning",
+        badge: "AI Workflows",
+        source: "LinkedIn Learning"
+      },
+      {
+        name: "AI-Assisted Software Development",
+        description: "Using AI coding workflows and vibe coding patterns to accelerate frontend layout building and iterative prototyping.",
+        level: "Actively Learning",
+        badge: "AI Dev",
+        source: "LinkedIn Learning"
       }
     ]
   },
@@ -531,6 +566,81 @@ export const certifications = [
     credentialId: "VC7LPHLUYNAO",
     certificateFile: `${cleanBase}certificates/bits-bytes-computer-networking.pdf`,
     verificationUrl: "https://coursera.org/verify/VC7LPHLUYNAO",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-linkedin-build-gpts",
+    title: "Hands-On AI: Build Your Own GPTs",
+    issuer: "LinkedIn Learning",
+    platform: "",
+    category: "Artificial Intelligence",
+    categories: ["Artificial Intelligence"],
+    completionDate: "Dec 18, 2026",
+    skills: ["AI Software Development", "Chatbot Development", "Artificial Intelligence (AI)"],
+    credentialId: "1da408ab1892f54f249cdad56b54c83505399ca21ce186eb2eb9d9c4b4ce5a05",
+    certificateFile: `${cleanBase}certificates/hands-on-ai-build-your-own-gpts.pdf`,
+    verificationUrl: "",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-linkedin-prompt-engineering-ais",
+    title: "Prompt Engineering: How to Talk to the AIs",
+    issuer: "LinkedIn Learning",
+    platform: "",
+    category: "Artificial Intelligence",
+    categories: ["Artificial Intelligence"],
+    completionDate: "Dec 18, 2026",
+    skills: ["AI Prompting", "Artificial Intelligence (AI)", "Generative AI"],
+    credentialId: "d35b2ea04f9c60e998f2066efe17d14f82aa7f9a3bf7682584fc7f33c7f4f08b",
+    certificateFile: `${cleanBase}certificates/prompt-engineering-how-to-talk-to-the-ais.pdf`,
+    verificationUrl: "",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-linkedin-prompt-engineering-gemini",
+    title: "Prompt Engineering with Gemini",
+    issuer: "LinkedIn Learning",
+    platform: "",
+    category: "Artificial Intelligence",
+    categories: ["Artificial Intelligence"],
+    completionDate: "Dec 18, 2026",
+    skills: ["Prompt Engineering", "Artificial Intelligence (AI)"],
+    credentialId: "9681450f60a1a3b9bae90412180555b79d09e2f5c9e76f343892f689dae9076b",
+    certificateFile: `${cleanBase}certificates/prompt-engineering-with-gemini.pdf`,
+    verificationUrl: "",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-linkedin-decision-making-genai",
+    title: "Strengthen Your Decision-Making with Generative AI",
+    issuer: "LinkedIn Learning",
+    platform: "",
+    category: "Artificial Intelligence",
+    categories: ["Artificial Intelligence"],
+    completionDate: "Dec 18, 2026",
+    skills: ["Generative AI Tools", "Artificial Intelligence (AI)", "Decision-Making"],
+    credentialId: "827ad7f4d0052ca320cee1e4021bfe4f95c45ac1021aacb16739188c6e7ea9f5",
+    certificateFile: `${cleanBase}certificates/strengthen-your-decision-making-with-generative-ai.pdf`,
+    verificationUrl: "",
+    type: "Certification",
+    status: "Verified"
+  },
+  {
+    id: "cert-linkedin-vibe-coding-tailwind",
+    title: "Vibe Coding Common Web Patterns into Tailwind CSS",
+    issuer: "LinkedIn Learning",
+    platform: "",
+    category: "Artificial Intelligence",
+    categories: ["Artificial Intelligence", "Other Technical Skills"],
+    completionDate: "Dec 18, 2026",
+    skills: ["AI Software Development", "Tailwind CSS", "Artificial Intelligence (AI)"],
+    credentialId: "379cf53896f12bcdcf8e56c50427f87a528ba59c31dee14b32475165c6bbddff",
+    certificateFile: `${cleanBase}certificates/vibe-coding-common-web-patterns-tailwind-css.pdf`,
+    verificationUrl: "",
     type: "Certification",
     status: "Verified"
   }

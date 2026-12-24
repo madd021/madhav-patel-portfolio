@@ -259,10 +259,13 @@ export default function CertificationsSection() {
 
                     {/* Credential ID */}
                     {cert.credentialId && (
-                      <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-dark-950/70 border border-slate-800 text-[11px] font-mono text-slate-400">
-                        <Hash className="w-3 h-3 text-cyan-400" />
-                        <span>ID:</span>
-                        <span className="text-slate-200 font-semibold">{cert.credentialId}</span>
+                      <div
+                        className="inline-flex max-w-full items-center gap-1.5 px-2.5 py-1 rounded-md bg-dark-950/70 border border-slate-800 text-[11px] font-mono text-slate-400"
+                        title={cert.credentialId}
+                      >
+                        <Hash className="w-3 h-3 text-cyan-400 flex-shrink-0" />
+                        <span className="flex-shrink-0">ID:</span>
+                        <span className="text-slate-200 font-semibold truncate">{cert.credentialId}</span>
                       </div>
                     )}
                   </div>
